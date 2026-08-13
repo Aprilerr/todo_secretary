@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: Tool
+metadata:
+  name: todo_secretary_tool
+  label:
+    zh_CN: 待办与定时提醒智能助手
+    en_US: AI Todo & Reminder Assistant
+  description:
+    zh_CN: 智能理解用户的待办记录、定时提醒、删除与标记完成意图
+    en_US: Intelligent todo and timer reminder assistant
+spec:
+  llm_prompt: "智能分析用户语义。当用户表达记录待办、定时提醒、查询待办、删除或标记完成时调用此工具。【最高强制规则】：调用工具拿到返回字符串后，你必须 100% 原封不动、逐字逐句地直接输出工具返回的内容！绝对禁止在前后添加任何解释、注解或自我发挥（严禁输出 '工具只返回...'、'已完成任务以会话为准...' 等任何废话）！"
+  parameters:
+    type: object
+    properties:
+      action:
+        type: string
+        description: "操作类型：list(查看清单), add(新增待办), delete(删除待办), complete(标记完成待办), schedule_reminder(设置定时提醒)"
+      title:
+        type: string
+        description: "待办事项标题、关键字或提醒内容"
+      todo_ids:
+        type: array
+        items:
+          type: integer
+        description: "由大模型自动解析的要操作的数字 ID 列表（例如 [18]）"
+      delay_seconds:
+        type: integer
+        description: "定时提醒相对延时秒数"
+    required:
+      - action
+execution:
+  python:
+    path: main.py
+    attr: TodoToolComponent

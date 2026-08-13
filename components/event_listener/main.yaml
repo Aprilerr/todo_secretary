@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: EventListener
+metadata:
+  name: todo_secretary_listener
+  label:
+    zh_CN: 待办事件监听器
+    en_US: Todo Event Listener
+  description:
+    zh_CN: 自动监听待办记录与查询需求
+    en_US: Listens for todo items
+spec:
+  events:
+    - GroupMessageReceived
+    - PersonMessageReceived
+execution:
+  python:
+    path: main.py
+    attr: TodoEventListener
